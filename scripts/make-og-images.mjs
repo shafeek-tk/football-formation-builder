@@ -11,12 +11,16 @@ const PAGES = [
   ['7s.html', '7-a-side', 'og-7v7.jpg'],
   ['6s.html', '6-a-side', 'og-6v6.jpg'],
   ['5s.html', '5-a-side', 'og-5v5.jpg'],
+  ['futsal.html', 'Futsal', 'og-futsal.jpg', 'Futsal Lineup<br>Maker', 'Pick a futsal formation on a real court, add your five, share to WhatsApp.'],
 ];
+// Optional: only build the files named on the command line, e.g. og-futsal.jpg
+const only = process.argv.slice(2);
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
 
-for (const [file, format, out] of PAGES) {
+for (const [file, format, out, title = 'Football Lineup<br>Builder', blurb = 'Split your squad into fair teams, pick a formation, share to WhatsApp.'] of PAGES) {
+  if (only.length && !only.includes(out)) continue;
   await page.goto(`http://localhost:8080/${file}`);
   await page.evaluate(() => localStorage.clear());
   await page.goto(`http://localhost:8080/${file}`);
@@ -45,8 +49,8 @@ for (const [file, format, out] of PAGES) {
     <div class="wrap">
       <div class="text">
         <div class="badge">${format.toUpperCase()}</div>
-        <h1>Football Lineup<br>Builder</h1>
-        <p>Split your squad into fair teams, pick a formation, share to WhatsApp.</p>
+        <h1>${title}</h1>
+        <p>${blurb}</p>
         <div class="site">easyfootballlineup.com · free, no sign-up</div>
       </div>
       <img class="pitch" src="${pitch}">

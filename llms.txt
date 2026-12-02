@@ -9,7 +9,8 @@
 - [8-a-side](https://easyfootballlineup.com/8s.html)
 - [7-a-side](https://easyfootballlineup.com/7s.html): youth football and Sunday league
 - [6-a-side](https://easyfootballlineup.com/6s.html)
-- [5-a-side and futsal](https://easyfootballlineup.com/5s.html)
+- [5-a-side](https://easyfootballlineup.com/5s.html)
+- [Futsal](https://easyfootballlineup.com/futsal.html): futsal court with 3-1, 2-2, 1-2-1 diamond, 4-0 and Y formations
 
 ## Formation guides
 - [All formation guides](https://easyfootballlineup.com/formations/): every formation for 5 to 11-a-side with diagrams, strengths and weaknesses

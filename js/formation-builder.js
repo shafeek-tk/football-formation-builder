@@ -208,7 +208,7 @@ class FormationBuilder {
         const outfieldIndex = layerIndex - 1;
         
         let range, startPos;
-        if (this.config.gameType === '5v5') {
+        if (this.config.gameType === '5v5' || this.config.gameType === 'Futsal') {
             range = 18;
             startPos = isMyTeam ? 80 : 20;
         } else if (outfieldLayers >= 3) {

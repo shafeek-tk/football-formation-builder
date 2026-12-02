@@ -3,7 +3,7 @@
 // that opens a picker of formation cards, each with a small diagram. The real
 // <select> stays in the page (invisible, under the button), so share links,
 // undo and every other feature keep working with it exactly as before.
-EFL.css('css/feature-formation-picker.css?v=1795754907');
+EFL.css('css/feature-formation-picker.css?v=1796251415');
 
 (function () {
     const PHONE = EFL.PHONE;

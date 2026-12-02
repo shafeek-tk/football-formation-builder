@@ -22,6 +22,7 @@ function createFooter() {
         <nav class="internal-nav">
             Also try:
             <a href="5s.html">5-a-side</a><span>|</span>
+            <a href="futsal.html">Futsal</a><span>|</span>
             <a href="6s.html">6-a-side</a><span>|</span>
             <a href="7s.html">7-a-side</a><span>|</span>
             <a href="8s.html">8-a-side</a><span>|</span>

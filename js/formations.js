@@ -72,6 +72,16 @@ const FORMATIONS_5V5 = {
     '202': [[50], [20, 80], [20, 80]]
 };
 
+// Futsal: keeper plus four. Keys read as outfield lines from the back,
+// e.g. '31' = 3-1 (fixo and two alas behind a pivot), '40' = 4-0 rotation.
+const FORMATIONS_FUTSAL = {
+    '31': [[50], [20, 50, 80], [50]],
+    '22': [[50], [25, 75], [25, 75]],
+    '121': [[50], [50], [20, 80], [50]],
+    '40': [[50], [14, 38, 62, 86]],
+    '112': [[50], [50], [50], [28, 72]]
+};
+
 const FORMATIONS_6V6 = {
     '221': [[50], [25, 75], [25, 75], [50]],
     '131': [[50], [50], [20, 50, 80], [50]],
@@ -89,6 +99,10 @@ const FORMATIONS_10V10 = {
 
 const DEFAULT_NAMES_5V5 = [
     'NEUER', 'MBAPPE', 'RUDIGER', 'RONALDO', 'PEDRI'
+];
+
+const DEFAULT_NAMES_FUTSAL = [
+    'GUITTA', 'PITO', 'RICARDINHO', 'FERRAO', 'FALCAO'
 ];
 
 const DEFAULT_NAMES_10V10 = [

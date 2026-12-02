@@ -7,7 +7,8 @@ function createModeToggle(activePage) {
         { page: '8s.html', label: '8v8', id: '8v8' },
         { page: '7s.html', label: '7v7', id: '7v7' },
         { page: '6s.html', label: '6v6', id: '6v6' },
-        { page: '5s.html', label: '5v5', id: '5v5' }
+        { page: '5s.html', label: '5v5', id: '5v5' },
+        { page: 'futsal.html', label: 'Futsal', id: 'futsal' }
     ];
 
     const html = modes.map(mode => {

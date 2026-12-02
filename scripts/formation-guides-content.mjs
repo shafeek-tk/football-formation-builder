@@ -107,5 +107,17 @@ export const FORMATS = [
       '325': ['The W-M style: three defenders, two midfielders and five forwards.', 'Lots of attacking players with a back three.', 'Thin midfield.', 'Throwback and fun games.'],
       '253': ['Two defenders, five midfielders and three forwards.', 'Overloads midfield with an attacking front three.', 'Only two defenders.', 'Dominant teams that keep the ball.']
     }
+  },
+  {
+    slug: 'futsal', page: 'futsal.html', key: 'FORMATIONS_FUTSAL', game: 'futsal', players: 5, court: '#c98f55',
+    title: 'Futsal Formations',
+    intro: 'Futsal is played five against five on a hard court, with a keeper and four outfield players: a fixo at the back, two alas on the wings and a pivô up front. Rotation matters more than shape, but these are the formations teams use, from the standard 3-1 to the 4-0 rotation.',
+    formations: {
+      '31': ['A fixo and two alas in a line of three behind a pivô. The most common futsal formation.', 'Solid at the back, with a pivô to hold the ball while the alas join the attack.', 'The pivô can get isolated if the alas do not push on.', 'Most teams; the standard starting shape.'],
+      '22': ['The box: two defenders and two attackers.', 'Simple lanes that are easy to learn and a quick press with the front two.', 'An empty middle, so the back two must step up to win the ball.', 'Beginners and new teams.'],
+      '121': ['The diamond: a fixo, two alas and a pivô.', 'Great width and passing angles, ideal for rotations.', 'Only one natural defender, so the alas must track back.', 'Fit, technical teams who like to pass.'],
+      '40': ['All four outfield players in one line with no fixed pivô.', 'Constant rotation pulls defenders out of position and opens gaps.', 'Needs a lot of movement and understanding to create chances.', 'Possession teams who rotate well.'],
+      '112': ['The Y: a fixo, a central player and two forwards.', 'Presses high and puts two players near goal.', 'Exposed on the counter if the fixo is beaten.', 'Chasing a goal or playing a flying goalkeeper.']
+    }
   }
 ];

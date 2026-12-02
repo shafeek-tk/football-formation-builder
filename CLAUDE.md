@@ -33,7 +33,8 @@ This is a zero-duplication static site. One `FormationBuilder` class powers all 
 - `8s.html` - 8v8
 - `7s.html` - 7v7
 - `6s.html` - 6v6
-- `5s.html` - 5v5 / futsal
+- `5s.html` - 5v5
+- `futsal.html` - Futsal: `<body data-pitch="futsal">` makes `buildPitchSVG()` draw a wooden futsal court (`buildFutsalSVG()`), with `FORMATIONS_FUTSAL`
 
 Each HTML page includes the shared JS/CSS and initializes `FormationBuilder` with a game-type-specific config (formations, default names, etc.). The share bar buttons are wired up in `js/app.js`.
 

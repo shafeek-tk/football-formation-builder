@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { BASE } from './helpers.js';
 
-const GUIDES = [['5-a-side', 7], ['6-a-side', 5], ['7-a-side', 7], ['8-a-side', 5], ['9-a-side', 5], ['10-a-side', 4], ['11-a-side', 23]];
+const GUIDES = [['5-a-side', 7], ['6-a-side', 5], ['7-a-side', 7], ['8-a-side', 5], ['9-a-side', 5], ['10-a-side', 4], ['11-a-side', 23], ['futsal', 5]];
 
 test.describe('Formation guides', () => {
   test('hub links to every guide and the footer links to the hub', async ({ page }) => {
     await page.goto(`${BASE}/formations/`);
-    await expect(page.locator('.guide-hub-card')).toHaveCount(7);
+    await expect(page.locator('.guide-hub-card')).toHaveCount(8);
     await page.goto(`${BASE}/7s.html`);
     await expect(page.locator('.internal-nav a', { hasText: 'Formation guides' })).toHaveAttribute('href', 'formations/');
   });

@@ -13,13 +13,13 @@ const SITE = 'https://easyfootballlineup.com';
 // Load the formation constants exactly as the site uses them
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync('js/formations.js', 'utf8') + '\n;this.F = { FORMATIONS_11V11, FORMATIONS_10V10, FORMATIONS_9V9, FORMATIONS_8V8, FORMATIONS_7V7, FORMATIONS_6V6, FORMATIONS_5V5 };', ctx);
+vm.runInContext(fs.readFileSync('js/formations.js', 'utf8') + '\n;this.F = { FORMATIONS_11V11, FORMATIONS_10V10, FORMATIONS_9V9, FORMATIONS_8V8, FORMATIONS_7V7, FORMATIONS_6V6, FORMATIONS_5V5, FORMATIONS_FUTSAL };', ctx);
 
 const label = key => key.split('').join('-');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** Small static pitch diagram of one formation (attacking upwards). */
-function diagram(layers) {
+function diagram(layers, surface = '#2f8a3b') {
   const W = 120, H = 170, pad = 6;
   const outfield = layers.length - 1;
   const y = i => i === 0 ? H - 16 : (outfield === 1 ? H * 0.42 : H - 42 - (i - 1) * ((H - 42 - 26) / (outfield - 1)));
@@ -28,7 +28,7 @@ function diagram(layers) {
     return `<circle cx="${cx.toFixed(1)}" cy="${y(i).toFixed(1)}" r="6.5" fill="${i === 0 ? '#facc15' : '#1f6fe0'}" stroke="#fff" stroke-width="1.6"/>`;
   })).join('');
   return `<svg class="guide-pitch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagram of the ${label(layers.map(l => l.length).slice(1).join(''))} formation">
-    <rect width="${W}" height="${H}" rx="6" fill="#2f8a3b"/>
+    <rect width="${W}" height="${H}" rx="6" fill="${surface}"/>
     <g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.2">
       <rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="2"/>
       <line x1="4" y1="${H / 2}" x2="${W - 4}" y2="${H / 2}"/>
@@ -104,7 +104,7 @@ for (const fmt of FORMATS) {
     const hash = LZString.compressToEncodedURIComponent(JSON.stringify({ h: k, a: k }));
     return `
         <section class="guide-card" id="f-${k}">
-            ${diagram(data[k])}
+            ${diagram(data[k], fmt.court)}
             <div class="guide-text">
                 <h2>${label(k)}</h2>
                 <p>${esc(summary)}</p>

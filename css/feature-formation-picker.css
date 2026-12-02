@@ -203,6 +203,12 @@
     stroke-width: 2;
 }
 
+/* Futsal page: wooden court instead of grass */
+body[data-pitch="futsal"] .fp-diagram .fp-pitch {
+    fill: #b98149;
+}
+
+
 .fp-diagram .fp-line {
     stroke: rgba(255, 255, 255, 0.3);
     stroke-width: 2;

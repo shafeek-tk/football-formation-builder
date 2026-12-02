@@ -2,7 +2,7 @@
 // Network first (so a deploy shows up straight away), cache as the fallback.
 const CACHE = 'efl-v1';
 const CORE = [
-    './', 'index.html', '5s.html', '6s.html', '7s.html', '8s.html', '9s.html', '10s.html',
+    './', 'index.html', '5s.html', '6s.html', '7s.html', '8s.html', '9s.html', '10s.html', 'futsal.html',
     'css/app-styles.css', 'css/pitch-styles.css',
     'js/vendor/lz-string-1.5.0.min.js', 'js/pitch-common.js', 'js/formations.js',
     'js/formation-builder.js', 'js/app.js', 'js/common-mode-toggle.js', 'js/common-footer.js',
