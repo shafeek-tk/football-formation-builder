@@ -171,3 +171,18 @@
         width: 100%;
     }
 }
+
+.guide-related {
+    margin: 12px 0 0;
+    font-size: 14px;
+}
+
+.guide-related a {
+    color: var(--accent, #22c55e);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.guide-related a:hover {
+    text-decoration: underline;
+}

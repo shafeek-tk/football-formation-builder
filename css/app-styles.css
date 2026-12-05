@@ -955,3 +955,19 @@ body {
 .feature-cards-grid strong {
     color: #e8eaf0;
 }
+
+/* 5-a-side and futsal: only five a side, so there is room for bigger players */
+body[data-players="5"] .player-icon {
+    width: min(9.6vw, 44px);
+    height: min(9.6vw, 44px);
+}
+
+body[data-players="5"] .player-number {
+    font-size: min(3vw, 14px);
+}
+
+body[data-players="5"] .player-name {
+    font-size: min(3.3vw, 15px);
+    max-width: 104px;
+    min-height: 19px;
+}

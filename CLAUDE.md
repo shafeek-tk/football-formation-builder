@@ -41,7 +41,7 @@ Each HTML page includes the shared JS/CSS and initializes `FormationBuilder` wit
 ### Core JS (`js/`)
 - **`formation-builder.js`** - `FormationBuilder` class: player rendering, name editing, swap mode, URL sharing (LZString compression), image download (native high-res canvas renderer, ~2800px long side), localStorage persistence. Contains `getLayerY()` which has a 5v5-specific tighter spacing branch.
 - **`formations.js`** - Formation data constants (`FORMATIONS_11V11`, `FORMATIONS_5V5`, `FORMATIONS_10V10`, etc.) as arrays of layers, where each layer is an array of X-coordinate percentages. Also contains default player name arrays for each format.
-- **`pitch-common.js`** - `buildPitchSVG(w, h)` builds the vector pitch (grass stripes + true-to-scale markings); `initializePitch()` injects it into the field and redraws on resize. The same SVG is used for the exported image.
+- **`pitch-common.js`** - `buildPitchSVG(w, h)` builds the vector pitch (grass stripes + true-to-scale markings; futsal pages get a court in wood, blue or green from `FUTSAL_SURFACES`, picked via `body[data-court]`); `initializePitch()` injects it into the field and redraws on resize. The same SVG is used for the exported image.
 - **`common-mode-toggle.js`** - `createModeToggle()` generates the format switcher tabs (11v11, 10v10, 9v9, 8v8, 7v7, 6v6, 5v5). Renders as a segmented control.
 - **`common-footer.js`** - `createFooter()` generates feature cards, internal nav links (cross-linking all formats), and attribution footer.
 

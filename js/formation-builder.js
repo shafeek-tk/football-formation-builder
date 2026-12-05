@@ -200,7 +200,10 @@ class FormationBuilder {
         
         // Goalkeeper at the edge of their half
         if (layerIndex === 0) {
-            return isMyTeam ? 95 : 5;  // My team GK at bottom, away GK at top
+            // 5-a-side and futsal have bigger players, so the bottom keeper
+            // sits a little higher to keep their name on the pitch
+            const small = this.config.gameType === '5v5' || this.config.gameType === 'Futsal';
+            return isMyTeam ? (small ? 92 : 95) : 5;  // My team GK at bottom, away GK at top
         }
         
         // Outfield players distributed in their half only

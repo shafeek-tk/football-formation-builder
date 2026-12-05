@@ -1,0 +1,46 @@
+/* Futsal court colour picker, under the court */
+.court-picker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 12px auto 14px;
+    font-size: 13px;
+    color: var(--muted, #9ca3b4);
+}
+
+.court-picker-label {
+    margin-right: 2px;
+}
+
+.court-picker button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 5px 11px 5px 7px;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+    border-radius: 999px;
+    background: var(--surface-2, #242938);
+    color: var(--text-2, #d1d5e0);
+    font: inherit;
+    cursor: pointer;
+}
+
+.court-picker button[aria-pressed="true"] {
+    border-color: var(--accent, #22c55e);
+    color: var(--text, #fff);
+    box-shadow: 0 0 0 1px var(--accent, #22c55e);
+}
+
+.court-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--floor);
+    box-shadow: 0 0 0 3px var(--runoff) inset, 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+/* Formation picker thumbnails follow the chosen floor */
+body[data-court="blue"] .fp-diagram .fp-pitch { fill: #2f6fb7; }
+body[data-court="green"] .fp-diagram .fp-pitch { fill: #2f8a5b; }

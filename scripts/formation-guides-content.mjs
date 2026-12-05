@@ -3,6 +3,7 @@
 export const FORMATS = [
   {
     slug: '5-a-side', page: '5s.html', key: 'FORMATIONS_5V5', game: '5v5', players: 5,
+    related: ['futsal.html', 'Playing futsal on a court? See the futsal formations →'],
     title: '5-a-side Formations',
     intro: 'Five-a-side is about movement more than shape: with a keeper and four outfield players, everyone attacks and everyone defends. These are the shapes most teams use, from the solid 2-2 to the all-out 1-3.',
     formations: {

@@ -76,9 +76,11 @@ EFL.css('css/feature-layout.css?v=1795754907');
         if (hint) pitchBar.appendChild(hint);
         const actions = el('div', 'pitch-actions');
         pitchBar.appendChild(actions);
-        const cta = document.querySelector('.share-cta');
-        if (cta) main.appendChild(cta);
+        // Banners above the pitch, page extras such as the futsal court picker under it
+        document.querySelectorAll('.share-cta, .futsal-nudge').forEach(cta => main.appendChild(cta));
         main.append(pitchBar, fieldBox);
+        const courtPicker = document.querySelector('.court-picker');
+        if (courtPicker) main.appendChild(courtPicker);
         const bench = document.getElementById('benchBox');
         if (bench) main.appendChild(bench);
 

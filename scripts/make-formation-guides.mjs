@@ -67,7 +67,7 @@ function head({ title, description, path, image = 'og-11v11.jpg', crumbs = [] })
     <script type="application/ld+json">${breadcrumb}</script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
     <link rel="stylesheet" href="../css/app-styles.css?v=1795669738">
-    <link rel="stylesheet" href="../css/guides.css?v=1795660000">
+    <link rel="stylesheet" href="../css/guides.css?v=1796510400">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -130,7 +130,8 @@ for (const fmt of FORMATS) {
         <header class="guide-head">
             <h1>${fmt.title} Explained</h1>
             <p>${esc(fmt.intro)}</p>
-            <a class="guide-cta guide-cta--main" href="../${fmt.page}">Open the free ${fmt.slug} lineup builder</a>
+            <a class="guide-cta guide-cta--main" href="../${fmt.page}">Open the free ${fmt.slug} lineup builder</a>${fmt.related ? `
+            <p class="guide-related"><a href="${fmt.related[0]}">${esc(fmt.related[1])}</a></p>` : ''}
         </header>
         ${sections}
         <p class="guide-foot">Pick a formation, add your players, split teams fairly and share the lineup to WhatsApp with <a href="../${fmt.page}">Easy Football Lineup</a>. Free, no sign-up.</p>

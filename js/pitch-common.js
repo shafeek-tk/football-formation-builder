@@ -100,6 +100,13 @@ ${goal(true)}${goal(false)}
  * penalty marks, 3m centre circle and substitution zones). Same scaling rules
  * as the grass pitch.
  */
+// Futsal floor colours: playing area and the run-off round it
+const FUTSAL_SURFACES = {
+    wood: { label: 'Wood', floor: '#c98f55', runoff: '#1f5f9e' },
+    blue: { label: 'Blue', floor: '#2f6fb7', runoff: '#2f8a5b' },
+    green: { label: 'Green', floor: '#2f8a5b', runoff: '#a9463b' }
+};
+
 function buildFutsalSVG(W, H) {
     const pad = Math.max(8, W * 0.035);
     const x0 = pad, y0 = pad, w = W - pad * 2, h = H - pad * 2;
@@ -109,18 +116,24 @@ function buildFutsalSVG(W, H) {
     const spotR = Math.max(2.2, lw * 1.35);
     const f = n => +n.toFixed(2);
 
-    // Floor boards running the length of the court
-    const BOARDS = 14;
-    const bw = W / BOARDS;
-    const tones = ['#c98f55', '#c18749', '#cf9860', '#bd8246'];
+    // Court surface: wooden boards (default), or a painted blue or green sports floor
+    const surface = FUTSAL_SURFACES[document.body.dataset.court] ? document.body.dataset.court : 'wood';
+    const { runoff } = FUTSAL_SURFACES[surface];
     let boards = '';
-    for (let i = 0; i < BOARDS; i++) {
-        boards += `<rect class="court-board" x="${f(i * bw)}" y="0" width="${f(bw + 0.5)}" height="${f(H)}" fill="${tones[(i * 3) % tones.length]}"/>`;
-    }
-    // Faint seams between boards
     let seams = '';
-    for (let i = 1; i < BOARDS; i++) {
-        seams += `<line x1="${f(i * bw)}" y1="0" x2="${f(i * bw)}" y2="${f(H)}"/>`;
+    if (surface === 'wood') {
+        // Floor boards running the length of the court, with faint seams
+        const BOARDS = 14;
+        const bw = W / BOARDS;
+        const tones = ['#c98f55', '#c18749', '#cf9860', '#bd8246'];
+        for (let i = 0; i < BOARDS; i++) {
+            boards += `<rect class="court-board" x="${f(i * bw)}" y="0" width="${f(bw + 0.5)}" height="${f(H)}" fill="${tones[(i * 3) % tones.length]}"/>`;
+        }
+        for (let i = 1; i < BOARDS; i++) {
+            seams += `<line x1="${f(i * bw)}" y1="0" x2="${f(i * bw)}" y2="${f(H)}"/>`;
+        }
+    } else {
+        boards = `<rect class="court-paint" x="0" y="0" width="${f(W)}" height="${f(H)}" fill="${FUTSAL_SURFACES[surface].floor}"/>`;
     }
 
     const postGap = 1.5 * u;                       // half the 3m goal
@@ -163,10 +176,10 @@ function buildFutsalSVG(W, H) {
 <path d="M0 0 L${f(netGap)} ${f(netGap)} M${f(netGap)} 0 L0 ${f(netGap)}" stroke="#ffffff" stroke-opacity="0.55" stroke-width="${f(Math.max(0.6, lw * 0.35))}"/>
 </pattern>
 </defs>
-<rect x="0" y="0" width="${f(W)}" height="${f(H)}" fill="#1f5f9e"/>
-<g class="court-floor">${boards}</g>
+<rect x="0" y="0" width="${f(W)}" height="${f(H)}" fill="${runoff}"/>
+<g class="court-floor ${surface}">${boards}</g>
 <g stroke="#000000" stroke-opacity="0.10" stroke-width="1">${seams}</g>
-<rect class="court-runoff" x="0" y="0" width="${f(W)}" height="${f(H)}" fill="none" stroke="#1f5f9e" stroke-width="${f(pad * 2)}"/>
+<rect class="court-runoff" x="0" y="0" width="${f(W)}" height="${f(H)}" fill="none" stroke="${runoff}" stroke-width="${f(pad * 2)}"/>
 <rect class="court-light" x="0" y="0" width="${f(W)}" height="${f(H)}" fill="url(#courtLight)"/>
 <g class="pitch-lines" fill="none" stroke="#ffffff" stroke-opacity="0.95" stroke-width="${f(lw)}" stroke-linecap="round" stroke-linejoin="round">
 <rect class="touchline" x="${f(x0)}" y="${f(y0)}" width="${f(w)}" height="${f(h)}"/>
