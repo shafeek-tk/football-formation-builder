@@ -55,12 +55,18 @@
     <link rel="stylesheet" href="css/app-styles.css?v=1795669738">
 
     <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BGH9W2K44G"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-BGH9W2K44G');
+        // Count real visitors only: skip local copies, previews and automated browsers (tests)
+        if (/(^|\.)easyfootballlineup\.com$/.test(location.hostname) && !navigator.webdriver) {
+            var ga = document.createElement('script');
+            ga.async = true;
+            ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-BGH9W2K44G';
+            document.head.appendChild(ga);
+            gtag('js', new Date());
+            gtag('config', 'G-BGH9W2K44G');
+        }
     </script>
     <link rel="stylesheet" href="css/feature-base.css?v=1795758163">
     <!-- Optional features that need a <head> line add it under their marker -->

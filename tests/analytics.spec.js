@@ -29,3 +29,30 @@ test.describe('Analytics events', () => {
     expect(names).toContain('open_shared_link');
   });
 });
+
+test.describe('Only real visitors are counted', () => {
+  const GA = /googletagmanager\.com/;
+
+  test('test runs and local copies never load Google Analytics', async ({ page }) => {
+    const gaRequests = [];
+    page.on('request', r => { if (GA.test(r.url())) gaRequests.push(r.url()); });
+    await openFresh(page, '6s.html');
+    await page.locator('#myTeamFormation').selectOption({ index: 1 });
+    expect(gaRequests).toEqual([]);
+    // Events still queue up locally, so the event tests above keep working
+    expect(await page.evaluate(() => typeof window.gtag)).toBe('function');
+  });
+
+  test('a real visitor on the live site does load it', async ({ page }) => {
+    // Serve the local files as if they were the live site, and hide the automation flag
+    await page.route('https://easyfootballlineup.com/**', route => {
+      const file = new URL(route.request().url()).pathname.slice(1) || 'index.html';
+      route.fulfill({ path: file });
+    });
+    let gaLoaded = false;
+    await page.route(GA, route => { gaLoaded = true; route.fulfill({ body: '' , contentType: 'text/javascript' }); });
+    await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
+    await page.goto('https://easyfootballlineup.com/futsal.html');
+    await expect.poll(() => gaLoaded).toBe(true);
+  });
+});
