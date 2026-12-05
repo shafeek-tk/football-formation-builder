@@ -198,12 +198,18 @@ class FormationBuilder {
         // My team (blue): bottom half (50-100%)
         // Away team (red): top half (0-50%)
         
+        // 5-a-side and futsal: bigger shirts, so rows are spread evenly over the
+        // whole half (keeper near the goal line, front row near halfway)
+        if (this.config.gameType === '5v5' || this.config.gameType === 'Futsal') {
+            const keeper = 7;
+            const front = totalLayers >= 4 ? 43 : 38;
+            const y = totalLayers <= 1 ? keeper : keeper + (front - keeper) * layerIndex / (totalLayers - 1);
+            return isMyTeam ? 100 - y : y;
+        }
+
         // Goalkeeper at the edge of their half
         if (layerIndex === 0) {
-            // 5-a-side and futsal have bigger players, so the bottom keeper
-            // sits a little higher to keep their name on the pitch
-            const small = this.config.gameType === '5v5' || this.config.gameType === 'Futsal';
-            return isMyTeam ? (small ? 92 : 95) : 5;  // My team GK at bottom, away GK at top
+            return isMyTeam ? 95 : 5;  // My team GK at bottom, away GK at top
         }
         
         // Outfield players distributed in their half only
@@ -211,10 +217,7 @@ class FormationBuilder {
         const outfieldIndex = layerIndex - 1;
         
         let range, startPos;
-        if (this.config.gameType === '5v5' || this.config.gameType === 'Futsal') {
-            range = 18;
-            startPos = isMyTeam ? 80 : 20;
-        } else if (outfieldLayers >= 3) {
+        if (outfieldLayers >= 3) {
             range = 24;
             startPos = isMyTeam ? 82 : 18;
         } else {
@@ -649,6 +652,8 @@ class FormationBuilder {
         const body = player.querySelector('.jersey-body');
         const number = player.querySelector('.player-number');
         const name = player.querySelector('.player-name');
+        // Players may be shrunk a little to stop rows overlapping (keepPlayersOnPitch)
+        const k = parseFloat(getComputedStyle(player).scale) || 1;
 
         if (icon && body) {
             const r = rel(icon);
@@ -673,7 +678,7 @@ class FormationBuilder {
         }
         if (number) {
             const r = rel(number);
-            drawCenteredText(ctx, number.textContent, r.x + r.w / 2, r.y + r.h / 2, getComputedStyle(number), r.w + 20, scale);
+            drawCenteredText(ctx, number.textContent, r.x + r.w / 2, r.y + r.h / 2, getComputedStyle(number), r.w + 20, scale, k);
         }
         if (name && name.textContent.trim()) {
             const r = rel(name);
@@ -695,7 +700,7 @@ class FormationBuilder {
             ctx.stroke();
             ctx.restore();
             const maxW = r.w - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-            drawCenteredText(ctx, name.textContent.trim(), r.x + r.w / 2, r.y + r.h / 2, cs, maxW, scale);
+            drawCenteredText(ctx, name.textContent.trim(), r.x + r.w / 2, r.y + r.h / 2, cs, maxW * k, scale, k);
         }
     }
 
@@ -781,15 +786,15 @@ function loadSvgImage(svgMarkup, width, height) {
 }
 
 /** Draw text centred (by cap height) on a point, using an element's computed font. */
-function drawCenteredText(ctx, text, cx, cy, cs, maxWidth, scale) {
+function drawCenteredText(ctx, text, cx, cy, cs, maxWidth, scale, fontScale = 1) {
     ctx.save();
-    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${parseFloat(cs.fontSize) * fontScale}px ${cs.fontFamily}`;
     let label = text;
     if (maxWidth > 0 && ctx.measureText(label).width > maxWidth) {
         while (label.length > 1 && ctx.measureText(label + '…').width > maxWidth) label = label.slice(0, -1);
         label += '…';
     }
-    const capHeight = ctx.measureText('H').actualBoundingBoxAscent || parseFloat(cs.fontSize) * 0.7;
+    const capHeight = ctx.measureText('H').actualBoundingBoxAscent || parseFloat(cs.fontSize) * fontScale * 0.7;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
     ctx.shadowColor = 'rgba(0,0,0,0.8)';
@@ -800,3 +805,83 @@ function drawCenteredText(ctx, text, cx, cy, cs, maxWidth, scale) {
     ctx.fillText(label, cx, cy + capHeight / 2);
     ctx.restore();
 }
+
+// Keep every shirt and name on the pitch. Players are placed by percentage, so
+// on short pitches (phones) or with bigger shirts (5-a-side) a keeper's shirt
+// or name could poke past the edge. After each render, change or resize, any
+// player that spills over is nudged back inside with the CSS `translate`
+// property, which adds to the centring transform. The saved image measures the
+// same boxes, so it matches.
+(function () {
+    const EDGE_X = 4, EDGE_Y = 8;  // px kept clear inside the pitch edge
+    let queued = false;
+
+    function keepPlayersOnPitch() {
+        queued = false;
+        const field = document.getElementById('field');
+        if (!field || !field.clientHeight) return;
+        const players = [...field.querySelectorAll('.player')];
+        players.forEach(p => { p.style.translate = ''; });
+        field.style.setProperty('--player-scale', '1');
+        const box = p => {
+            const rs = [p.querySelector('.player-icon'), p.querySelector('.player-name')]
+                .filter(Boolean).map(el => el.getBoundingClientRect()).filter(r => r.width || r.height);
+            if (!rs.length) return null;
+            const top = Math.min(...rs.map(r => r.top)), bottom = Math.max(...rs.map(r => r.bottom));
+            const left = Math.min(...rs.map(r => r.left)), right = Math.max(...rs.map(r => r.right));
+            return { top, bottom, left, right, cx: (left + right) / 2, cy: (top + bottom) / 2, w: right - left, h: bottom - top };
+        };
+
+        const fr = field.getBoundingClientRect();
+        const clamp = () => players.forEach(p => {
+            p.style.translate = '';
+            const b = box(p);
+            if (!b) return;
+            const { top, bottom, left, right } = b;
+            let dx = 0, dy = 0;
+            if (top < fr.top + EDGE_Y) dy = fr.top + EDGE_Y - top;
+            else if (bottom > fr.bottom - EDGE_Y) dy = fr.bottom - EDGE_Y - bottom;
+            if (left < fr.left + EDGE_X) dx = fr.left + EDGE_X - left;
+            else if (right > fr.right - EDGE_X) dx = fr.right - EDGE_X - right;
+            if (dx || dy) p.style.translate = `${Math.round(dx)}px ${Math.round(dy)}px`;
+        });
+
+        // 1. Nudge anyone over the edge back onto the pitch
+        clamp();
+
+        // 2. Shrink everyone a little (never below 75%) when rows would overlap,
+        // e.g. four rows of big shirts on a short phone pitch. Players dragged
+        // right on top of each other are left alone.
+        let fit = 1;
+        const boxes = players.map(box);
+        for (let i = 0; i < boxes.length; i++) {
+            for (let j = i + 1; j < boxes.length; j++) {
+                const a = boxes[i], b = boxes[j];
+                if (!a || !b) continue;
+                const dx = Math.abs(a.cx - b.cx), dy = Math.abs(a.cy - b.cy);
+                const needX = (a.w + b.w) / 2 + 3, needY = (a.h + b.h) / 2 + 3;  // 3px breathing room
+                if (dx >= needX || dy >= needY) continue;          // already apart
+                if (dx < needX * 0.4 && dy < needY * 0.4) continue; // deliberately stacked
+                fit = Math.min(fit, Math.max(dx / needX, dy / needY));
+            }
+        }
+        const scale = Math.max(0.75, Math.floor(fit * 100) / 100);
+        if (scale < 1) {
+            field.style.setProperty('--player-scale', String(scale));
+            // 3. Smaller players need less nudging; place them again
+            clamp();
+        }
+    }
+
+    function schedule() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(keepPlayersOnPitch);
+    }
+
+    EFL.keepPlayersOnPitch = keepPlayersOnPitch;
+    EFL.on('render', schedule);
+    EFL.on('change', schedule);
+    window.addEventListener('resize', schedule);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+})();

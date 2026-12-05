@@ -971,3 +971,13 @@ body[data-players="5"] .player-name {
     max-width: 104px;
     min-height: 19px;
 }
+
+/* Rows that would overlap shrink a little (see keepPlayersOnPitch) */
+#field .player {
+    scale: var(--player-scale, 1);
+}
+
+/* A player being dragged follows the finger exactly (see keepPlayersOnPitch) */
+#field .player.is-dragging {
+    translate: none !important;
+}
