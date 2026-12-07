@@ -186,3 +186,18 @@
 .guide-related a:hover {
     text-decoration: underline;
 }
+
+/* Text-only cards and the futsal positions court */
+.guide-card--text .guide-text {
+    flex: 1;
+}
+
+.guide-court {
+    flex: 0 0 200px;
+    width: 200px;
+    height: auto;
+}
+
+.guide-card dl dt {
+    margin-top: 10px;
+}

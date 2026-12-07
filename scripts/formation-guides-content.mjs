@@ -112,6 +112,13 @@ export const FORMATS = [
   {
     slug: 'futsal', page: 'futsal.html', key: 'FORMATIONS_FUTSAL', game: 'futsal', players: 5, court: '#c98f55',
     title: 'Futsal Formations',
+    seoTitle: 'Futsal Formations 5v5: 3-1, 2-2, Diamond, 4-0 and the Best Futsal Formation | Easy Football Lineup',
+    related: ['futsal-positions.html', 'Futsal positions explained: goleiro, fixo, ala and pivô →'],
+    extra: [
+      ['What is the best futsal formation?', 'For most teams the 3-1 is the best futsal formation. A fixo and two alas give you a solid line of three, and the pivô gives you an outlet to play into and hold the ball. New teams often start with the 2-2 box because the lanes are simple. Experienced teams that keep the ball move on to the 4-0, where nobody has a fixed spot and constant rotation pulls defenders out of shape. When you need a goal late on, the 1-1-2 Y or a flying goalkeeper (power play, 4 v 5 with the keeper joining) puts more players near the opposition goal.'],
+      ['Futsal formations change all game', 'Futsal teams rotate far more than 5-a-side or 11-a-side teams. A 3-1 can become a 4-0 when the pivô drops in to receive, and a diamond can turn into a box when an ala tucks in to defend. Pick the shape you start and defend in, then use the lineup builder to show each player where they line up and who covers whom.'],
+      ['Futsal formations for 5v5, 6v6 and kids', 'Proper futsal is always 5 v 5: four outfield players and a goalkeeper. For 6-a-side indoor games, use the 6-a-side lineup builder with a 2-2-1 or 3-2 shape. For young players, the 2-2 box is the easiest futsal formation to coach because each player has one clear lane.'],
+    ],
     intro: 'Futsal is played five against five on a hard court, with a keeper and four outfield players: a fixo at the back, two alas on the wings and a pivô up front. Rotation matters more than shape, but these are the formations teams use, from the standard 3-1 to the 4-0 rotation.',
     formations: {
       '31': ['A fixo and two alas in a line of three behind a pivô. The most common futsal formation.', 'Solid at the back, with a pivô to hold the ball while the alas join the attack.', 'The pivô can get isolated if the alas do not push on.', 'Most teams; the standard starting shape.'],

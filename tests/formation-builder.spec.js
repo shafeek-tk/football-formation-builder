@@ -23,7 +23,7 @@ test.describe('Football Formation Builder', () => {
   test('should load homepage and display formation controls', async ({ page }) => {
     await page.goto('http://localhost:8080/index.html');
 
-    await expect(page).toHaveTitle(/Football Formation Builder/);
+    await expect(page).toHaveTitle(/Football Lineup Builder/);
     await expect(page.locator('#myTeamFormation')).toBeVisible();
     await expect(page.locator('#awayTeamFormation')).toBeVisible();
     await expect(page.locator('#copyLinkBtn')).toBeVisible();

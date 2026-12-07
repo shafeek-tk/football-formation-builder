@@ -6,7 +6,7 @@ const GUIDES = [['5-a-side', 7], ['6-a-side', 5], ['7-a-side', 7], ['8-a-side', 
 test.describe('Formation guides', () => {
   test('hub links to every guide and the footer links to the hub', async ({ page }) => {
     await page.goto(`${BASE}/formations/`);
-    await expect(page.locator('.guide-hub-card')).toHaveCount(8);
+    await expect(page.locator('.guide-hub-card')).toHaveCount(9);
     await page.goto(`${BASE}/7s.html`);
     await expect(page.locator('.internal-nav a', { hasText: 'Formation guides' })).toHaveAttribute('href', 'formations/');
   });
@@ -15,7 +15,7 @@ test.describe('Formation guides', () => {
     test(`${slug} guide lists every formation with a diagram`, async ({ page }) => {
       await page.goto(`${BASE}/formations/${slug}.html`);
       await expect(page.locator('h1')).toContainText(slug.replace('a-side', 'a-side'), { ignoreCase: true });
-      await expect(page.locator('.guide-card')).toHaveCount(count);
+      await expect(page.locator('.guide-card:not(.guide-card--text)')).toHaveCount(count);
       await expect(page.locator('.guide-card svg')).toHaveCount(count);
     });
   }
