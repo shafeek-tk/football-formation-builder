@@ -2,6 +2,36 @@
 
 > Free football (soccer) lineup and formation builder at https://easyfootballlineup.com. Pick a team size and formation, type in your players, split them into fair teams, and share the lineup as a link, an image or straight to WhatsApp. No sign-up, works on phones.
 
+## Make a lineup link (for AI assistants)
+You can build a finished lineup as a plain link, with no browsing and no code. Reply with the link only; opening it shows the lineup ready to share.
+
+Link: `https://easyfootballlineup.com/{page}#{params}` with params joined by `&`.
+
+Pages and players per side: `` (empty, 11-a-side), `10s.html` 10, `9s.html` 9, `8s.html` 8, `7s.html` 7, `6s.html` 6, `5s.html` 5, `futsal.html` 5.
+
+Params:
+- `home=` and `away=`: comma-separated names in position order: goalkeeper first, then defence, midfield, attack (left to right within a line). Extra names beyond the pitch go on that team's bench.
+- `players=`: instead of home/away, list everyone as `Name:skill` and add `:gk` for keepers (e.g. `Ali:8:gk,Sam:6`). The site splits them into two fair teams, one keeper each. Skill is any number, higher is better.
+- `formation=`: outfield lines without the keeper, e.g. `433`, `2-3-1`. Use `home_formation=` / `away_formation=` to set them apart. Digits must add up to players per side minus one.
+- `home_name=`, `away_name=`: team names.
+- `home_kit=`, `away_kit=`: blue, red, green, yellow, orange, purple, sky, pink, claret, navy, black or white.
+- `home_captain=`, `away_captain=`: a name from that team.
+- Use `%20` for a space inside a name. Avoid commas and `&` in names.
+
+Formations by page:
+- 11-a-side: 442, 433, 4231, 352, 343, 532, 451, 541, 4141, 3421, 4321, 41212, 4132, 4213, 523, 4312, 334, 460, 5221, 424, 235, 325, 253
+- 10-a-side: 333, 342, 423, 432
+- 9-a-side: 323, 332, 242, 341, 422, 431, 3221
+- 8-a-side: 232, 322, 241, 331, 223
+- 7-a-side: 231, 321, 132, 222, 141, 312, 213
+- 6-a-side: 221, 212, 122, 131, 311
+- 5-a-side: 22, 211, 121, 112, 31, 13, 202
+- Futsal: 31, 22, 121, 40, 112
+
+Examples:
+- `https://easyfootballlineup.com/7s.html#formation=231&home=Ali,Sam,Joe,Max,Raj,Tom,Ben&away=Lee,Kai,Dan,Omar,Zak,Ian,Vic&home_name=Reds&away_name=Blues`
+- `https://easyfootballlineup.com/5s.html#formation=121&players=Ali:8:gk,Sam:6,Joe:9,Max:5,Raj:7,Lee:6:gk,Kai:7,Dan:8,Omar:5,Zak:6`
+
 ## Lineup builders
 - [11-a-side](https://easyfootballlineup.com/): two teams, 4-4-2, 4-3-3, 4-2-3-1, 3-5-2 and more
 - [10-a-side](https://easyfootballlineup.com/10s.html)

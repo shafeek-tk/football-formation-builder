@@ -77,6 +77,7 @@ Each page has one marker comment per feature (`<!-- feature: name -->`) just abo
 - Formation data is arrays of "layers" (GK, defense, midfield, etc.); each layer is an array of X% positions. The Y positions are computed by `getLayerY()`.
 - Two interaction modes: "edit" (contentEditable player names) and "swap" (tap-to-swap players with fly-out/fly-in animation).
 - URL sharing uses LZString compression in the hash fragment (`#f=...`). Supports both old array format and new object format (`{h, a, n}`).
+- Readable links (`js/feature-ai-link.js`): a plain hash such as `#formation=231&home=Ali,Sam&away=...` or `#players=Ali:8:gk,Sam:6` (site splits fair teams, seeded so a link always gives the same split) is turned into the normal `#f=` state before the builder starts. This is what AI assistants use to build lineups; the format is documented in `llms.txt`, so keep the two in step.
 - Player names persist to `localStorage` under key `playerNames`.
 - Teams use CSS classes `my-team` (blue/home) and `opp-team` (red/away).
 
